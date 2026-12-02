@@ -1,0 +1,11 @@
+@Kiosco.Api_HostAddress = http://localhost:5207
+
+GET {{Kiosco.Api_HostAddress}}/openapi/v1.json
+Accept: application/json
+
+###
+
+GET {{Kiosco.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

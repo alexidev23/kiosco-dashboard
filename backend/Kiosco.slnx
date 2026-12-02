@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Kiosco.Api/Kiosco.Api.csproj" />
+    <Project Path="src/Kiosco.Application/Kiosco.Application.csproj" />
+    <Project Path="src/Kiosco.Domain/Kiosco.Domain.csproj" />
+    <Project Path="src/Kiosco.Infrastructure/Kiosco.Infrastructure.csproj" />
+  </Folder>
+</Solution>
