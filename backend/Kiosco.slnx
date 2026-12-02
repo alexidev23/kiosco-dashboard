@@ -5,4 +5,8 @@
     <Project Path="src/Kiosco.Domain/Kiosco.Domain.csproj" />
     <Project Path="src/Kiosco.Infrastructure/Kiosco.Infrastructure.csproj" />
   </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Kiosco.Tests.Integration/Kiosco.Tests.Integration.csproj" />
+    <Project Path="tests/Kiosco.Tests.Unit/Kiosco.Tests.Unit.csproj" />
+  </Folder>
 </Solution>
