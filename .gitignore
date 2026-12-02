@@ -495,3 +495,8 @@ appsettings.Local.json
 node_modules/
 
 /pasosRealizar.md
+
+/.atl/
+/backend/.agents/
+/backend/.claude/
+/backend/skills-lock.json
