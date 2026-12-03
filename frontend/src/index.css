@@ -1,0 +1,350 @@
+/* ==========================================================================
+   KioscoPro: sistema de diseño (Tailwind v4 + shadcn/ui)
+   Fuente: diseños de Stitch (DESIGN.md + pantallas). Modo claro y oscuro.
+
+   Si tu index.css actual tiene otros @import arriba (por ejemplo
+   "shadcn/tailwind.css"), conservalos junto a estos.
+   ========================================================================== */
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "@fontsource-variable/inter";
+
+/* El modo oscuro se activa agregando la clase "dark" en <html> */
+@custom-variant dark (&:is(.dark *));
+
+/* --------------------------------------------------------------------------
+   1. TOKENS: MODO CLARO
+   -------------------------------------------------------------------------- */
+:root {
+  color-scheme: light;
+  --radius: 0.5rem;
+
+  /* Superficies */
+  --background: #faf8ff;
+  --foreground: #131b2e;
+  --card: #ffffff;
+  --card-foreground: #131b2e;
+  --popover: #ffffff;
+  --popover-foreground: #131b2e;
+
+  /* Capas tonales (profundidad sin sombras pesadas) */
+  --surface-container-lowest: #ffffff;
+  --surface-container-low: #f2f3ff;
+  --surface-container: #eaedff;
+  --surface-container-high: #e2e7ff;
+  --surface-container-highest: #dae2fd;
+
+  /* Marca: teal profundo */
+  --primary: #0f766e;
+  --primary-foreground: #ffffff;
+  --primary-hover: #005c55;
+  --primary-active: #00504a;
+
+  /* Neutros de interfaz */
+  --secondary: #eaedff;
+  --secondary-foreground: #131b2e;
+  --muted: #f2f3ff;
+  --muted-foreground: #3e4947;
+  --accent: #e2e7ff;
+  --accent-foreground: #131b2e;
+
+  /* Peligro */
+  --destructive: #dc2626;
+  --destructive-foreground: #ffffff;
+
+  /* Bordes, inputs y foco */
+  --border: #e2e8f0;
+  --input: #8392a6;
+  --ring: #0d9488;
+  --overlay: rgb(15 23 42 / 0.4);
+
+  /* Estados de negocio: punto/ícono sólido + versión suave para badges */
+  --success: #059669;
+  --success-soft: #d1fae5;
+  --success-soft-foreground: #047857;
+  --warning: #f59e0b;
+  --warning-soft: #fef3c7;
+  --warning-soft-foreground: #b45309;
+  --destructive-soft: #fee2e2;
+  --destructive-soft-foreground: #b91c1c;
+
+  /* Gráficos (Recharts) */
+  --chart-1: #0f766e;
+  --chart-2: #f59e0b;
+  --chart-3: #10b981;
+  --chart-4: #64748b;
+  --chart-5: #80d5cb;
+
+  /* Sidebar de shadcn */
+  --sidebar: #ffffff;
+  --sidebar-foreground: #3e4947;
+  --sidebar-primary: #0f766e;
+  --sidebar-primary-foreground: #a3faef;
+  --sidebar-accent: #e2e7ff;
+  --sidebar-accent-foreground: #131b2e;
+  --sidebar-border: #e2e8f0;
+  --sidebar-ring: #0d9488;
+
+  /* Elevación (niveles 1 a 4 del DESIGN.md) */
+  --elevation-1: 0 1px 3px 0 rgb(15 23 42 / 0.05), 0 1px 2px -1px rgb(15 23 42 / 0.03);
+  --elevation-2: 0 4px 6px -1px rgb(15 23 42 / 0.07), 0 2px 4px -2px rgb(15 23 42 / 0.04);
+  --elevation-3: 0 10px 15px -3px rgb(15 23 42 / 0.08), 0 4px 6px -4px rgb(15 23 42 / 0.03);
+  --elevation-4: 0 20px 25px -5px rgb(15 23 42 / 0.1), 0 8px 10px -6px rgb(15 23 42 / 0.04);
+}
+
+/* --------------------------------------------------------------------------
+   2. TOKENS: MODO OSCURO
+   Navy profundo (derivado de on-surface / inverse-surface de Stitch) y
+   teal más claro para que la marca mantenga contraste sobre fondo oscuro.
+   -------------------------------------------------------------------------- */
+.dark {
+  color-scheme: dark;
+
+  --background: #0e1424;
+  --foreground: #eef0ff;
+  --card: #151d30;
+  --card-foreground: #eef0ff;
+  --popover: #151d30;
+  --popover-foreground: #eef0ff;
+
+  --surface-container-lowest: #151d30;
+  --surface-container-low: #1a2339;
+  --surface-container: #202a43;
+  --surface-container-high: #28334f;
+  --surface-container-highest: #313d5b;
+
+  --primary: #2dd4bf;
+  --primary-foreground: #042f2e;
+  --primary-hover: #5eead4;
+  --primary-active: #99f6e4;
+
+  --secondary: #202a43;
+  --secondary-foreground: #eef0ff;
+  --muted: #1a2339;
+  --muted-foreground: #a8b3cf;
+  --accent: #28334f;
+  --accent-foreground: #eef0ff;
+
+  --destructive: #f87171;
+  --destructive-foreground: #450a0a;
+
+  --border: #2a3550;
+  --input: #62739a;
+  --ring: #2dd4bf;
+  --overlay: rgb(2 6 23 / 0.7);
+
+  --success: #34d399;
+  --success-soft: #064e3b;
+  --success-soft-foreground: #6ee7b7;
+  --warning: #fbbf24;
+  --warning-soft: #451a03;
+  --warning-soft-foreground: #fcd34d;
+  --destructive-soft: #450a0a;
+  --destructive-soft-foreground: #fca5a5;
+
+  --chart-1: #2dd4bf;
+  --chart-2: #fbbf24;
+  --chart-3: #34d399;
+  --chart-4: #94a3b8;
+  --chart-5: #99f6e4;
+
+  --sidebar: #121a2d;
+  --sidebar-foreground: #a8b3cf;
+  --sidebar-primary: #0f766e;
+  --sidebar-primary-foreground: #a3faef;
+  --sidebar-accent: #202a43;
+  --sidebar-accent-foreground: #eef0ff;
+  --sidebar-border: #2a3550;
+  --sidebar-ring: #2dd4bf;
+
+  --elevation-1: 0 1px 3px 0 rgb(0 0 0 / 0.3), 0 1px 2px -1px rgb(0 0 0 / 0.2);
+  --elevation-2: 0 4px 6px -1px rgb(0 0 0 / 0.35), 0 2px 4px -2px rgb(0 0 0 / 0.25);
+  --elevation-3: 0 10px 15px -3px rgb(0 0 0 / 0.4), 0 4px 6px -4px rgb(0 0 0 / 0.3);
+  --elevation-4: 0 20px 25px -5px rgb(0 0 0 / 0.5), 0 8px 10px -6px rgb(0 0 0 / 0.35);
+}
+
+/* --------------------------------------------------------------------------
+   3. TOKENS -> CLASES DE TAILWIND
+   "inline" hace que el valor se lea en el momento de uso, y por eso
+   cambia solo al activar la clase .dark.
+   -------------------------------------------------------------------------- */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+
+  --color-surface-container-lowest: var(--surface-container-lowest);
+  --color-surface-container-low: var(--surface-container-low);
+  --color-surface-container: var(--surface-container);
+  --color-surface-container-high: var(--surface-container-high);
+  --color-surface-container-highest: var(--surface-container-highest);
+
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-active: var(--primary-active);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-overlay: var(--overlay);
+
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-success-soft-foreground: var(--success-soft-foreground);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-warning-soft-foreground: var(--warning-soft-foreground);
+  --color-destructive-soft: var(--destructive-soft);
+  --color-destructive-soft-foreground: var(--destructive-soft-foreground);
+
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Radios: 4px, 8px, 8px, 12px (inputs y botones 8px, tarjetas 12px) */
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: var(--radius);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  /* Sombras: shadow-elevation-1 ... shadow-elevation-4 */
+  --shadow-elevation-1: var(--elevation-1);
+  --shadow-elevation-2: var(--elevation-2);
+  --shadow-elevation-3: var(--elevation-3);
+  --shadow-elevation-4: var(--elevation-4);
+}
+
+/* --------------------------------------------------------------------------
+   4. TIPOGRAFÍA Y ESPACIADO (iguales en claro y oscuro)
+   Uso: text-headline-lg, text-body-md, text-label-sm, text-numeric-metric,
+   p-space-md, gap-gutter-desktop, etc.
+   -------------------------------------------------------------------------- */
+@theme {
+  --font-sans: "Inter Variable", "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  --text-headline-lg: 2rem;
+  --text-headline-lg--line-height: 2.5rem;
+  --text-headline-lg--letter-spacing: -0.02em;
+  --text-headline-lg--font-weight: 700;
+
+  --text-headline-lg-mobile: 1.5rem;
+  --text-headline-lg-mobile--line-height: 2rem;
+  --text-headline-lg-mobile--letter-spacing: -0.01em;
+  --text-headline-lg-mobile--font-weight: 700;
+
+  --text-headline-md: 1.5rem;
+  --text-headline-md--line-height: 2rem;
+  --text-headline-md--letter-spacing: -0.01em;
+  --text-headline-md--font-weight: 600;
+
+  --text-headline-md-mobile: 1.25rem;
+  --text-headline-md-mobile--line-height: 1.75rem;
+  --text-headline-md-mobile--font-weight: 600;
+
+  --text-headline-sm: 1.125rem;
+  --text-headline-sm--line-height: 1.5rem;
+  --text-headline-sm--font-weight: 600;
+
+  --text-body-lg: 1rem;
+  --text-body-lg--line-height: 1.5rem;
+  --text-body-lg--font-weight: 400;
+
+  --text-body-md: 0.875rem;
+  --text-body-md--line-height: 1.25rem;
+  --text-body-md--font-weight: 400;
+
+  --text-body-sm: 0.75rem;
+  --text-body-sm--line-height: 1rem;
+  --text-body-sm--font-weight: 400;
+
+  --text-label-lg: 0.875rem;
+  --text-label-lg--line-height: 1.25rem;
+  --text-label-lg--letter-spacing: 0.01em;
+  --text-label-lg--font-weight: 600;
+
+  --text-label-md: 0.75rem;
+  --text-label-md--line-height: 1rem;
+  --text-label-md--letter-spacing: 0.02em;
+  --text-label-md--font-weight: 600;
+
+  --text-label-sm: 0.6875rem;
+  --text-label-sm--line-height: 0.875rem;
+  --text-label-sm--letter-spacing: 0.03em;
+  --text-label-sm--font-weight: 500;
+
+  --text-numeric-metric: 1.75rem;
+  --text-numeric-metric--line-height: 2.25rem;
+  --text-numeric-metric--letter-spacing: -0.02em;
+  --text-numeric-metric--font-weight: 700;
+
+  --text-numeric-pos: 2.25rem;
+  --text-numeric-pos--line-height: 2.75rem;
+  --text-numeric-pos--letter-spacing: -0.03em;
+  --text-numeric-pos--font-weight: 800;
+
+  --spacing-space-xs: 0.25rem;
+  --spacing-space-sm: 0.5rem;
+  --spacing-space-md: 1rem;
+  --spacing-space-lg: 1.5rem;
+  --spacing-space-xl: 2rem;
+  --spacing-space-2xl: 3rem;
+  --spacing-gutter: 1rem;
+  --spacing-gutter-tablet: 1.25rem;
+  --spacing-gutter-desktop: 1.5rem;
+  --spacing-margin: 1rem;
+  --spacing-margin-tablet: 1.5rem;
+  --spacing-margin-desktop: 2rem;
+}
+
+/* --------------------------------------------------------------------------
+   5. BASE
+   -------------------------------------------------------------------------- */
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+  }
+
+  /* Cifras de ancho fijo en tablas: los montos no "bailan" al cambiar */
+  table {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Respeta a quien pidió menos movimiento en su sistema */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
